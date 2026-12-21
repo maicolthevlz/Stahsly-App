@@ -1,0 +1,96 @@
+# Stashly: Angular (frontend) + ASP.NET Core (backend).
+# El código vive hoy fuera de este repositorio; estas reglas evitan subir dependencias,
+# compilados, secretos y contenido descargado cuando se sincronice.
+
+# ---------- Sistema y editores ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+
+# ---------- Secretos y configuración local ----------
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+secrets.json
+appsettings.*.local.json
+appsettings.Local.json
+**/Properties/PublishProfiles/*.pubxml.user
+
+# ---------- Node / Angular ----------
+node_modules/
+.angular/
+.npm/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+out-tsc/
+coverage/
+.nx/
+/test-results/
+/playwright-report/
+
+# ---------- .NET ----------
+[Bb]in/
+[Oo]bj/
+*.log
+.vs/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+artifacts/
+publish/
+*.nupkg
+*.snupkg
+
+# ---------- Bases de datos locales ----------
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# ---------- Contenido multimedia descargado ----------
+# Las descargas de los usuarios y las cachés de proveedores no son código y pueden
+# tener restricciones de licencia: no se versionan.
+# Solo rutas de ejecución: una carpeta de código llamada "downloads" (p. ej. la
+# funcionalidad de descargas de Angular) SÍ debe versionarse.
+/downloads/
+/media-cache/
+**/wwwroot/downloads/
+**/App_Data/downloads/
+*.part
+*.ytdl
+*.temp.*
+
+# ---------- Binarios de herramientas externas ----------
+# yt-dlp, ffmpeg y similares se instalan aparte (ver docs/integracion-codigo-local.md).
+yt-dlp.exe
+ffmpeg.exe
+ffprobe.exe
+
+# ---------- Android / Capacitor (si se empaqueta) ----------
+*.apk
+*.aab
+*.jks
+*.keystore
+local.properties
+.gradle/
+**/android/app/build/
+**/android/build/
