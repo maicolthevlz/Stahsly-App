@@ -1,6 +1,6 @@
 # Integrar el código local de Stashly en GitHub
 
-**Estado comprobado el 21 de diciembre de 2026:** este repositorio (`maicolthevlz/Stahsly-App`, con la ortografía "Stahsly") solo contiene documentación. Tiene un README, el Sprint 1 y la rama `chore/sync-stashly-status-2026-11-07` (PR #1), que añade el Sprint 2. No hay código Angular ni ASP.NET Core, ni `package.json`, ni `.sln`. Según el PR #1, la implementación vive fuera de este repositorio.
+**Estado comprobado el 21 de diciembre de 2026 (02:10 y 23:50 UTC):** este repositorio (`maicolthevlz/Stahsly-App`, con la ortografía "Stahsly") solo contiene documentación. Tiene un README, el Sprint 1 y la rama `chore/sync-stashly-status-2026-11-07` (PR #1), que añade el Sprint 2. No hay código Angular ni ASP.NET Core, ni `package.json`, ni `.sln`. Según el PR #1, la implementación vive fuera de este repositorio.
 
 Por eso **no se pudo compilar, probar ni mejorar el código de Stashly**. Esta rama prepara el repositorio para recibirlo sin subir secretos, dependencias ni contenido descargado. Cuando el código esté en GitHub, la siguiente revisión puede trabajar sobre él.
 
@@ -9,6 +9,7 @@ Por eso **no se pudo compilar, probar ni mejorar el código de Stashly**. Esta r
 | Archivo | Para qué |
 |---|---|
 | `.gitignore` | Antes estaba vacío. Ahora excluye `node_modules`, `.angular`, `dist`, `bin`, `obj`, `.env`, claves, bases de datos locales, carpetas de descargas en tiempo de ejecución, `yt-dlp.exe` y `ffmpeg.exe`, y APK y keystores. **No** excluye carpetas de código con nombres parecidos, como `src/app/features/downloads/`. |
+| `tools/preflight.mjs` | Inventario de lo que se subiría y bloqueo si hay claves, descargas, binarios o archivos grandes. `tools/preflight-selftest.sh` lo prueba con un árbol falso. |
 | `tools/check-gitignore.sh` | Comprueba 35 rutas típicas: 19 que deben ignorarse y 16 que deben quedarse. Ejecútalo con `sh tools/check-gitignore.sh` desde Git Bash. |
 | `.github/workflows/ci.yml` | Siempre revisa `.gitignore` y que no haya secretos ni descargas versionados. Si encuentra `angular.json`, ejecuta `npm ci` y `npm run build`. Si encuentra un `.sln`, ejecuta `dotnet build` y `dotnet test`. Hoy GitHub Actions no arranca en la cuenta por un problema de facturación, así que el flujo quedará listo hasta que se resuelva. |
 
@@ -26,11 +27,12 @@ robocopy "C:\ruta\stashly\frontend" frontend /E /XD node_modules .angular dist
 robocopy "C:\ruta\stashly\backend"  backend  /E /XD bin obj .vs TestResults
 
 sh tools/check-gitignore.sh
+node tools/preflight.mjs
 git add -A
 git status
 ```
 
-Antes de confirmar el commit, revisa la lista de `git status` con la sección siguiente. Después:
+`node tools/preflight.mjs` muestra el inventario de lo que se subiría por carpeta y **se detiene** si encuentra posibles claves (Google, GitHub, Slack, `sk-`, claves privadas, contraseñas en cadenas de conexión, `apiKey: "..."`), archivos multimedia fuera de `assets/`, binarios o archivos de más de 5 MB. No cambia nada. Antes de confirmar el commit, revisa también la lista de `git status` con la sección siguiente. Después:
 
 ```powershell
 git commit -m "feat: importar código Angular + ASP.NET Core de Stashly"
